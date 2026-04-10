@@ -1,0 +1,21 @@
+version: "3.8"
+services:
+  web-server:
+    build: .
+    container_name: web_container
+    ports:
+      - "8081:80"
+    networks:
+      - devops-network
+    restart: always
+  api-placeholder:
+    image: nginx:alpine
+    container_name: api_container
+    networks:
+      - devops-network
+    environment:
+      - SERVICE_NAME=API_FEED
+networks:
+  devops-network:
+    driver: bridge
+    name: ca_custom_network
